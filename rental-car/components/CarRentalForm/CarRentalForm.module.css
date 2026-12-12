@@ -1,0 +1,118 @@
+.contentFormWrapper {
+  padding: 32px;
+  background-color: var(--white);
+  border-radius: 16px;
+}
+.contentFormWrapper,
+.formRentalCar,
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.titleForm {
+  font-weight: 600;
+  font-size: 20px;
+
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.subTitleForm {
+  color: var(--gray);
+}
+.fieldset {
+  gap: 16px;
+  border: none;
+}
+.input {
+  width: 100%;
+  border-radius: 12px;
+  padding: 12px 20px;
+  background: var(--inputs);
+  border: none;
+
+  color: var(--main);
+}
+.textarea {
+  width: 100%;
+  resize: none;
+  border-radius: 12px;
+  background: var(--inputs);
+  padding: 12px 20px 56px;
+  border: none;
+  color: var(--main);
+  overflow: hidden;
+}
+.btn {
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  background: var(--light-blue);
+  transition: background-color var(--hover-animation-long);
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: var(--dark-blue);
+}
+.btn:active {
+  background-color: var(--gray);
+}
+
+.inputErrorWrap {
+  position: relative;
+  min-width: 100%;
+}
+
+.spanError {
+  position: absolute;
+
+  left: 13px;
+  top: -10px;
+
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.33;
+
+  color: var(--error);
+  background: var(--error-light);
+
+  border-radius: 8px;
+
+  padding: 0 8px;
+  width: 54px;
+  height: 16px;
+}
+
+.inputError {
+  border: 1px solid var(--error);
+  background: var(--error-light);
+  outline: none;
+}
+
+.inputErrorIcon {
+  position: absolute;
+  right: 12px;
+  align-self: center;
+}
+
+.error {
+  font-weight: 400;
+  font-size: 12px;
+
+  line-height: 1.33;
+  color: var(--error);
+}
+.messageSucces {
+  font-weight: 400;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.33;
+}
+.iconSucces {
+  margin: 0 auto;
+  stroke: var(--green-light);
+}

@@ -1,0 +1,75 @@
+.carListItem {
+  width: 276px;
+  height: auto;
+  background-color: var(--white);
+  padding: 16px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.carItemImageWrap {
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.carItemImage {
+  min-width: 401px;
+  max-height: 268px;
+}
+.carItemDescriptionWrap {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.carItemModelName {
+  color: var(--light-blue);
+}
+
+.carItemMoreInfoList {
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 8px;
+  padding: 8px;
+  width: 244px;
+  height: fit-content;
+  margin-bottom: 24px;
+  background: var(--bg);
+}
+.carItemMoreInfoListItem {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.33;
+  white-space: nowrap;
+}
+.carItemMoreInfoListItem:not(:last-child)::after {
+  content: "|";
+  width: 1px;
+  color: var(--gray);
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.carLinkReadMore {
+  margin-top: auto;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 244px;
+  height: 44px;
+
+  background: var(--light-blue);
+  font-family: var(--font-family);
+  font-weight: 600;
+
+  color: var(--white);
+  transition: background-color var(--hover-animation-long);
+}
+.carLinkReadMore:hover,
+.carLinkReadMore:focus {
+  background-color: var(--dark-blue);
+}
+.carLinkReadMore:active {
+  background-color: var(--gray);
+}

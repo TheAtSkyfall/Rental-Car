@@ -1,0 +1,12 @@
+.contentWrap,
+.formImageWrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+}
+.mainImage {
+  border-radius: 16px;
+}
+.formImageWrapper {
+  flex-direction: column;
+}

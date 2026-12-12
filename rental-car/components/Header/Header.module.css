@@ -1,0 +1,24 @@
+.wrapperContentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.navigationList {
+  height: fit-content;
+  display: flex;
+  gap: 32px;
+}
+.linkNavigationList {
+  text-align: center;
+  padding: 24px;
+  transition: color var(--hover-animation-fast);
+}
+.linkNavigationList:hover,
+.linkNavigationList:focus {
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  color: var(--light-blue);
+}
+.linkNavigationList:active {
+  color: var(--gray);
+}

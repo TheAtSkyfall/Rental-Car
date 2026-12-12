@@ -1,0 +1,154 @@
+.formFilter {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.65fr)
+    minmax(150px, 0.8fr);
+  gap: 16px;
+  align-items: end;
+  max-width: 1044px;
+  margin: 84px auto 60px;
+}
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+
+.fieldset label {
+  color: var(--gray);
+  font-size: 12px;
+  line-height: 1.33;
+}
+
+.selectWrap {
+  position: relative;
+}
+
+.fieldset select {
+  appearance: none;
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0 48px 0 18px;
+  background-color: var(--white);
+  color: var(--main);
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.fieldset select::-ms-expand {
+  display: none;
+}
+
+.selectArrow {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: transform var(--hover-animation-fast);
+}
+
+.selectWrap:focus-within .selectArrow {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.fieldset option {
+  background-color: var(--white);
+  color: var(--gray);
+  font: inherit;
+}
+
+.fieldset select:focus-visible,
+.fieldsetMileage input:focus-visible {
+  outline: 2px solid var(--light-blue);
+  outline-offset: 2px;
+}
+
+.fieldsetMileage {
+  min-width: 0;
+}
+
+.fieldsetMileage > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 50px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--white);
+}
+
+.fieldsetMileage input {
+  appearance: textfield;
+  -moz-appearance: textfield;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0 18px;
+  background: transparent;
+  color: var(--main);
+  font: inherit;
+  outline: none;
+}
+
+.fieldsetMileage input::-webkit-inner-spin-button,
+.fieldsetMileage input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.fieldsetMileage input + input {
+  border-left: 1px solid var(--gray-light);
+}
+
+.fieldsetMileage input::placeholder {
+  color: var(--main);
+  opacity: 1;
+}
+
+.formFilter > button[type="submit"] {
+  grid-column: 4;
+  grid-row: 1;
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--light-blue);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--hover-animation-fast);
+}
+
+.formFilter > button[type="submit"]:hover,
+.formFilter > button[type="submit"]:focus-visible {
+  background-color: var(--dark-blue);
+}
+
+.formFilter > button[type="reset"] {
+  grid-column: 4;
+  grid-row: 2;
+  justify-self: center;
+  margin-top: -8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gray);
+  font: inherit;
+  cursor: pointer;
+  transition: color var(--hover-animation-fast);
+}
+
+.formFilter > button[type="reset"]:hover,
+.formFilter > button[type="reset"]:focus-visible {
+  color: var(--main);
+}

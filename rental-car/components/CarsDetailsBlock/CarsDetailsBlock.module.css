@@ -1,0 +1,68 @@
+.detailsCarsWrapper {
+  padding: 32px 24px;
+  border-radius: 16px;
+  width: 528px;
+  background-color: var(--white);
+}
+
+.mainDescription {
+  margin-bottom: 68px;
+}
+
+.carTitleWrapper {
+  display: flex;
+  align-items: first baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.carTitle {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.33;
+}
+.carArticle {
+  color: var(--gray);
+}
+
+.carLocationWrapper {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.carPrice {
+  font-weight: 600;
+  font-size: 24px;
+
+  line-height: 1.33;
+  color: var(--light-blue);
+  margin-bottom: 32px;
+}
+
+.carSubTitle {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.carList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.carListItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wrapperSubDescription::after {
+  content: "";
+  display: block;
+  border-bottom: 1px solid var(--gray-light);
+  width: 480px;
+  height: 0px;
+  margin: 24px 0;
+}

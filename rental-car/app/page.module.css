@@ -1,0 +1,64 @@
+.wrapperHeroSection {
+  background-image: image-set(
+    url("/image/main-bg.webp") 1x,
+    url("/image/main-bg-x2.webp") 2x,
+    url("/image/main-bg-3x.webp") 3x,
+    url("/image/main-bg-jpeg.jpg") 1x
+  );
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 700px;
+  display: flex;
+  margin-top: 0;
+  align-items: flex-end;
+}
+.containerHero {
+  width: 783px;
+  height: 204px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.wrapperDescription {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.subtitle {
+  font-weight: 600;
+  font-size: 24px;
+
+  line-height: 1.33;
+  text-align: center;
+  color: var(--white);
+}
+
+.linkCatalog {
+  width: 276px;
+  height: 44px;
+  padding: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--light-blue);
+  border-radius: 12px;
+  color: var(--white);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: background-color var(--hover-animation-long);
+}
+.linkCatalog:hover,
+.linkCatalog:focus {
+  background-color: var(--dark-blue);
+}
+.linkCatalog:active {
+  background-color: var(--gray);
+}
