@@ -1,0 +1,96 @@
+.dropdown {
+  position: relative;
+  width: 204px;
+}
+
+.dropdownButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+
+  background-color: var(--white);
+  color: var(--main);
+  text-align: left;
+  cursor: pointer;
+}
+
+.dropdownOptions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  max-height: 280px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 12px;
+  padding: 12px 8px 12px 0;
+  background-color: var(--white);
+}
+
+.optionsList {
+  max-height: 256px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.optionsList::-webkit-scrollbar {
+  width: 8px;
+}
+
+.optionsList::-webkit-scrollbar-button {
+  display: none;
+}
+
+.optionsList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.optionsList::-webkit-scrollbar-thumb {
+  min-height: 128px;
+  border-radius: 10px;
+  background: var(--gray-light);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .optionsList {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-light) transparent;
+  }
+}
+
+.selectArrow,
+.selectArrowOpen {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--hover-animation-fast);
+}
+
+.selectArrowOpen {
+  transform: rotate(180deg);
+}
+
+.dropdownOption,
+.dropdownOptionSelected {
+  width: 100%;
+  padding: 8px 16px;
+  border: 0;
+
+  background: transparent;
+  color: var(--gray);
+  text-align: left;
+  cursor: pointer;
+}
+
+.dropdownOption:hover,
+.dropdownOption:focus,
+.dropdownOptionSelected {
+  color: var(--main);
+}

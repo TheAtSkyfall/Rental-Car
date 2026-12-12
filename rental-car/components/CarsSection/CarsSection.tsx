@@ -13,11 +13,19 @@ export default function CarsSection() {
     maxMileage: 0,
   });
 
+  function clearForm() {
+    setFormDataFiltr({
+      brand: "",
+      price: 0,
+      minMileage: 0,
+      maxMileage: 0,
+    });
+  }
   return (
     <section className={`section ${css.sectionCar}`}>
       <div className="container">
-        <CarsFilter setFormDataFiltr={setFormDataFiltr} />
-        <CarsList formData={formData} />
+        <CarsFilter setFormDataFiltr={setFormDataFiltr} clearForm={clearForm} />
+        <CarsList formData={formData} clearForm={clearForm} />
       </div>
     </section>
   );

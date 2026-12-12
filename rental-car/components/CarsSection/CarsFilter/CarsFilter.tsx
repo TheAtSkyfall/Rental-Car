@@ -2,15 +2,24 @@
 
 import { getCarsFilter } from "@/lib/api/carsApi";
 import { useQuery } from "@tanstack/react-query";
-import css from "./CarsFilter.module.css";
+import { useState } from "react";
 import Button from "@/components/Button/Button";
 import { IData } from "@/types/cars";
+import css from "./CarsFilter.module.css";
+import FilterDropdown from "./FilterDropdown/FilterDropdown";
 
 interface CarsFilterProps {
   setFormDataFiltr: (data: IData) => void;
+  clearForm: () => void;
 }
 
-export default function CarsFilter({ setFormDataFiltr }: CarsFilterProps) {
+export default function CarsFilter({
+  setFormDataFiltr,
+  clearForm,
+}: CarsFilterProps) {
+  const [selectedBrand, setSelectedBrand] = useState("");
+  const [selectedPrice, setSelectedPrice] = useState("");
+
   const catalogQuery = useQuery({
     queryKey: ["cars", "filters"],
     queryFn: getCarsFilter,
@@ -41,66 +50,79 @@ export default function CarsFilter({ setFormDataFiltr }: CarsFilterProps) {
     setFormDataFiltr(data);
   }
 
-  function clearForm() {
-    setFormDataFiltr({
-      brand: "",
-      price: 0,
-      minMileage: 0,
-      maxMileage: 0,
-    });
+  function handleClear() {
+    setSelectedBrand("");
+    setSelectedPrice("");
+    clearForm();
   }
 
   return (
     <form action={getFormData} className={css.formFilter}>
       <fieldset className={css.fieldset}>
-        <label htmlFor="brand">Car brand</label>
-        <div className={css.selectWrap}>
-          <select name="brand" id="brand">
-            <option value="">Choose a brand</option>
-            {brands.map((brand) => (
-              <option key={brand} value={brand}>
-                {brand}
-              </option>
-            ))}
-          </select>
-          <svg
-            className={css.selectArrow}
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
-            <use href="/icons.svg#arrow-down" />
-          </svg>
-        </div>
+        <label className={css.labelForm} id="brand-label">
+          Car brand
+        </label>
+        <FilterDropdown
+          id="brand"
+          name="brand"
+          value={selectedBrand}
+          placeholder="Choose a brand"
+          options={brands}
+          onChange={setSelectedBrand}
+        />
       </fieldset>
       <fieldset className={css.fieldset}>
-        <label htmlFor="price">Price/ 1 hour</label>
-        <div className={css.selectWrap}>
-          <select name="price" id="price">
-            <option value="">Choose a price</option>
-            {priceOptions.map((price) => (
-              <option key={price} value={price}>
-                {price}
-              </option>
-            ))}
-          </select>
-          <svg
-            className={css.selectArrow}
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
-            <use href="/icons.svg#arrow-down" />
-          </svg>
+        <label className={css.labelForm} id="price-label">
+          Price/ 1 hour
+        </label>
+        <FilterDropdown
+          id="price"
+          name="price"
+          value={selectedPrice}
+          placeholder="Choose a price"
+          options={priceOptions.map(String)}
+          formatValue={(price) => `To ${price}`}
+          onChange={setSelectedPrice}
+        />
+      </fieldset>
+      <fieldset className={`${css.fieldset} ${css.mileageField}`}>
+        <label className={css.labelForm} htmlFor="minMileage">
+          Сar mileage / km
+        </label>
+        <div className={css.mileageInputs}>
+          <input
+            className={css.mileageInput}
+            type="number"
+            placeholder="From"
+            name="minMileage"
+            min={0}
+            step={100}
+            max={1000000}
+          />
+          <input
+            className={`${css.mileageInput} ${css.maxMileageInput}`}
+            type="number"
+            placeholder="To"
+            name="maxMileage"
+            min={0}
+            step={100}
+            max={1000000}
+          />
         </div>
       </fieldset>
-      <fieldset className={`${css.fieldset} ${css.fieldsetMileage}`}>
-        <label htmlFor="minMileage">Сar mileage / km</label>
-        <div>
-          <input type="number" placeholder="From" name="minMileage" />
-          <input type="number" placeholder="To" name="maxMileage" />
-        </div>
-      </fieldset>
-      <Button textContent="Search" type="submit" />
-      <Button textContent="Clear filters" type="reset" handlerBtn={clearForm} />
+      <div className={css.btnWrapper}>
+        <Button
+          className={css.searchButton}
+          textContent="Search"
+          type="submit"
+        />
+        <Button
+          className={css.clearButton}
+          textContent="Clear filters"
+          type="reset"
+          handlerBtn={handleClear}
+        />
+      </div>
     </form>
   );
 }

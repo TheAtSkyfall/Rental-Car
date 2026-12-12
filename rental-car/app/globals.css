@@ -72,9 +72,11 @@ img {
   display: block;
   max-width: 100%;
 }
-button {
+button,
+input {
   border: none;
 }
+
 .section {
   max-width: 1440px;
   margin: 0 auto;
