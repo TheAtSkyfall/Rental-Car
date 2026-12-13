@@ -3,7 +3,7 @@ import styles from "./page.module.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Find your perfect rental car",
+  title: "Rental Car| Home",
   description: "Browse cars for rent and find one for your next trip.",
 };
 

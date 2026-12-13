@@ -20,6 +20,9 @@ export const metadata: Metadata = {
     template: "%s | Rental Car",
   },
   description: "Browse rental cars and book a car online.",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
