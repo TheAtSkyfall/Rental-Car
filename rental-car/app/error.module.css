@@ -1,0 +1,64 @@
+.mainContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.errorTitle,
+.errorSubTitle {
+  color: var(--main);
+  text-align: center;
+}
+.errorDescriptionWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.resetBtn {
+  border-radius: 12px;
+
+  width: 156px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--light-blue);
+  color: var(--white);
+}
+.resetBtn:hover,
+.resetBtn:focus {
+  background-color: var(--dark-blue);
+}
+.resetBtn:active {
+  background-color: var(--gray);
+}
+
+.backLink {
+  border: 1px solid var(--light-blue);
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  justify-self: center;
+
+  width: 156px;
+  height: 44px;
+
+  background-color: transparent;
+  font-weight: 600;
+  font-size: 16px;
+
+  color: var(--main);
+  transition: border var(--hover-animation-long);
+  cursor: pointer;
+}
+
+.backLink:hover,
+.backLink:focus {
+  border: 1px solid var(--dark-blue);
+}

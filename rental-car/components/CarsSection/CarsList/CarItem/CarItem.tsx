@@ -13,9 +13,10 @@ export default function CarItem({ car }: CarItemProps) {
         <Image
           className={css.carItemImage}
           src={car.img}
-          alt={car.brand}
+          alt={`${car.brand} ${car.model} ${car.year}`}
           width={401}
           height={268}
+          loading="lazy"
         />
       </div>
       <div className={css.carItemDescriptionWrap}>

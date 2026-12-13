@@ -15,7 +15,7 @@ export default function CarDetailsBLock({ car }: CarDetailsBLockProps) {
           <p className={css.carArticle}>Article: {car.stockNumber}</p>
         </div>
         <div className={css.carLocationWrapper}>
-          <svg width={16} height={16}>
+          <svg width={16} height={16} aria-hidden="true">
             <use href="/icons.svg#location" />
           </svg>
           <p>
@@ -30,7 +30,7 @@ export default function CarDetailsBLock({ car }: CarDetailsBLockProps) {
         <ul className={css.carList}>
           {car.rentalConditions.map((condition) => (
             <li className={css.carListItem} key={condition}>
-              <svg width={16} height={16}>
+              <svg width={16} height={16} aria-hidden="true">
                 <use href="/icons.svg#checked" />
               </svg>
               {condition}
@@ -43,32 +43,32 @@ export default function CarDetailsBLock({ car }: CarDetailsBLockProps) {
         <ul className={css.carList}>
           <li className={css.carListItem}>
             {" "}
-            <svg width={16} height={16}>
+            <svg width={16} height={16} aria-hidden="true">
               <use href="/icons.svg#calendar" />
             </svg>
             Year: {car.year}
           </li>
           <li className={css.carListItem}>
-            <svg width={16} height={16}>
+            <svg width={16} height={16} aria-hidden="true">
               <use href="/icons.svg#car" />
             </svg>
             Type: {car.type}
           </li>
           <li className={css.carListItem}>
-            <svg width={16} height={16}>
+            <svg width={16} height={16} aria-hidden="true">
               <use href="/icons.svg#fuel-pump" />
             </svg>
             Fuel Consumption: {car.fuelConsumption}
           </li>
           <li className={css.carListItem}>
-            <svg width={16} height={16}>
+            <svg width={16} height={16} aria-hidden="true">
               <use href="/icons.svg#gear" />
             </svg>
             Engine: {car.engine}
           </li>
 
           <li className={css.carListItem}>
-            <svg width={16} height={16}>
+            <svg width={16} height={16} aria-hidden="true">
               <use href="/icons.svg#ph_road-horizon" />
             </svg>
             Mileage: {car.mileage} km
@@ -81,7 +81,7 @@ export default function CarDetailsBLock({ car }: CarDetailsBLockProps) {
           {car.features.map((featur) => (
             <li className={css.carListItem} key={featur}>
               {" "}
-              <svg width={16} height={16}>
+              <svg width={16} height={16} aria-hidden="true">
                 <use href="/icons.svg#checked" />
               </svg>
               {featur}

@@ -24,6 +24,7 @@ export default function CarsSection() {
   return (
     <section className={`section ${css.sectionCar}`}>
       <div className="container">
+        <h1 className="visually-hidden">Car rental catalog</h1>
         <CarsFilter setFormDataFiltr={setFormDataFiltr} clearForm={clearForm} />
         <CarsList formData={formData} clearForm={clearForm} />
       </div>

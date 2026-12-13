@@ -95,8 +95,9 @@ export default function CarsFilter({
             type="number"
             placeholder="From"
             name="minMileage"
+            id="minMileage"
             min={0}
-            step={100}
+            step={1}
             max={1000000}
           />
           <input
@@ -105,7 +106,7 @@ export default function CarsFilter({
             placeholder="To"
             name="maxMileage"
             min={0}
-            step={100}
+            step={1}
             max={1000000}
           />
         </div>

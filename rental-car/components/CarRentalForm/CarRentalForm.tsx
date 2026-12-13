@@ -100,7 +100,7 @@ export default function CarRentalForm({ carId }: CarRentalFormProps) {
               placeholder="Name*"
             />
             {errors.name && (
-              <svg width={24} height={24} className={css.inputErrorIcon}>
+              <svg width={24} height={24} className={css.inputErrorIcon} aria-hidden="true">
                 <use href="/icons.svg#error" />
               </svg>
             )}
@@ -115,7 +115,7 @@ export default function CarRentalForm({ carId }: CarRentalFormProps) {
               placeholder="Email*"
             />{" "}
             {errors.email && (
-              <svg width={24} height={24} className={css.inputErrorIcon}>
+              <svg width={24} height={24} className={css.inputErrorIcon} aria-hidden="true">
                 <use href="/icons.svg#error" />
               </svg>
             )}{" "}
@@ -129,7 +129,7 @@ export default function CarRentalForm({ carId }: CarRentalFormProps) {
               placeholder="Comment"
             />
             {errors.comment && (
-              <svg width={24} height={24} className={css.inputErrorIcon}>
+              <svg width={24} height={24} className={css.inputErrorIcon} aria-hidden="true">
                 <use href="/icons.svg#error" />
               </svg>
             )}
@@ -143,7 +143,7 @@ export default function CarRentalForm({ carId }: CarRentalFormProps) {
           <p className={css.messageSucces} role="status">
             {messageSucces}
           </p>
-          <svg width={20} height={20} className={css.iconSucces}>
+          <svg width={20} height={20} className={css.iconSucces} aria-hidden="true">
             <use href="/icons.svg#checked" />
           </svg>
         </>

@@ -15,10 +15,12 @@ const geistInter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Rental Car",
-  description: "Car rental catalog. Browse available cars and book online.",
+  title: {
+    default: "Rental Car",
+    template: "%s | Rental Car",
+  },
+  description: "Browse rental cars and book a car online.",
 };
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html

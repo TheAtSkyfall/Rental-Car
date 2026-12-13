@@ -1,5 +1,11 @@
 import Link from "next/link";
 import styles from "./page.module.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Find your perfect rental car",
+  description: "Browse cars for rent and find one for your next trip.",
+};
 
 export default function Home() {
   return (

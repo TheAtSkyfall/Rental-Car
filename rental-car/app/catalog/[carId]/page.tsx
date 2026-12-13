@@ -3,23 +3,50 @@ import { getCarsById } from "@/lib/api/carsApi";
 import Image from "next/image";
 import css from "./page.module.css";
 import CarRentalForm from "@/components/CarRentalForm/CarRentalForm";
+import axios from "axios";
+import { notFound } from "next/navigation";
+import { Metadata } from "next";
+
 type Props = {
   params: Promise<{ carId: string }>;
 };
+
+export const metadata: Metadata = {
+  title: "Car Rental Details",
+  description:
+    "Explore rental car details, including features, specifications, rental conditions, and pricing.",
+};
+
 export default async function CarDetails({ params }: Props) {
-  const { carId } = await params;
-  const car = await getCarsById(carId);
+  let car;
+  let carId;
+  try {
+    carId = (await params).carId;
+    car = await getCarsById(carId);
+  } catch (error) {
+    if (
+      axios.isAxiosError(error) &&
+      [400, 404].includes(error.response?.status ?? 0)
+    ) {
+      notFound();
+    }
+    throw error;
+  }
+
   return (
     <main>
       <section className="section">
         <div className={`container ${css.contentWrap}`}>
+          <h1 className="visually-hidden">
+            Details {car.brand} {car.model}, {car.year}
+          </h1>
           <div className={css.formImageWrapper}>
             <Image
               className={css.mainImage}
               src={car.img}
               width={640}
               height={520}
-              alt={car.brand}
+              alt={`${car.brand} ${car.model} ${car.year}`}
             />
             <CarRentalForm carId={carId} />
           </div>

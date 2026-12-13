@@ -1,0 +1,26 @@
+.btnBack {
+  border: 1px solid var(--light-blue);
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  justify-self: center;
+
+  width: 156px;
+  height: 44px;
+
+  background-color: transparent;
+  font-weight: 600;
+  font-size: 16px;
+
+  color: var(--main);
+  transition: border var(--hover-animation-long);
+  cursor: pointer;
+}
+
+.btnBack:hover,
+.btnBack:focus {
+  border: 1px solid var(--dark-blue);
+}
