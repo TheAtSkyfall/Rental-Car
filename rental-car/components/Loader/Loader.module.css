@@ -34,3 +34,17 @@
 .spinner svg {
   stroke-linecap: round;
 }
+
+@media (max-width: 767px) {
+  .loaderContentWrapper {
+    width: calc(100% - 32px);
+    height: auto;
+    min-height: 260px;
+    padding: 32px 20px;
+    gap: 24px;
+  }
+
+  .loaderTitle {
+    font-size: 20px;
+  }
+}

@@ -15,3 +15,19 @@
   font-weight: 800;
   color: var(--main);
 }
+
+@media (max-width: 767px) {
+  .notFoundGlobalWrapper {
+    padding: 32px 16px;
+  }
+
+  .notFoundGlobalWrapper img {
+    width: min(100%, 320px);
+    height: auto;
+  }
+
+  .notFoundMessage {
+    font-size: clamp(28px, 8vw, 44px);
+    text-align: center;
+  }
+}

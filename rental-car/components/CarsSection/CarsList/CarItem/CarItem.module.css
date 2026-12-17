@@ -72,3 +72,38 @@
 .carLinkReadMore:active {
   background-color: var(--gray);
 }
+
+@media (max-width: 1231px) {
+  .carListItem {
+    width: calc((100% - 24px) / 2);
+  }
+
+  .carItemImage,
+  .carItemMoreInfoList,
+  .carLinkReadMore {
+    width: 100%;
+  }
+
+  .carItemImage {
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 599px) {
+  .carListItem {
+    width: min(100%, 360px);
+  }
+}
+
+@media (max-width: 359px) {
+  .carListItem {
+    padding: 12px;
+  }
+
+  .carItemMoreInfoListItem {
+    font-size: 11px;
+  }
+}

@@ -41,3 +41,21 @@
   transition: border var(--hover-animation-long);
   cursor: pointer;
 }
+
+@media (max-width: 767px) {
+  .notFoundWrapper {
+    width: 100%;
+    gap: 24px;
+    padding: 0 16px;
+  }
+
+  .notFoundWrapper img {
+    width: min(100%, 320px);
+    height: auto;
+  }
+
+  .notFoundDescriptionWrapper {
+    width: 100%;
+    max-width: 351px;
+  }
+}

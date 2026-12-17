@@ -62,3 +62,60 @@
 .linkCatalog:active {
   background-color: var(--gray);
 }
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .wrapperHeroSection {
+    height: 640px;
+    min-height: 640px;
+    padding: 0 24px 48px;
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .containerHero {
+    width: min(783px, calc(100% - 48px));
+    height: auto;
+    gap: 32px;
+  }
+
+  .wrapperDescription {
+    max-width: 100%;
+  }
+
+  .wrapperHeroSection h1 {
+    font-size: clamp(42px, 6vw, 52px);
+  }
+
+  .subtitle {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wrapperHeroSection {
+    min-height: 560px;
+    height: calc(100svh - 70px);
+    max-height: 700px;
+    padding: 0 16px 48px;
+    background-position: center 22%;
+    background-size: cover;
+  }
+
+  .containerHero {
+    width: 100%;
+    height: auto;
+    gap: 28px;
+  }
+
+  .wrapperDescription {
+    gap: 12px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+  }
+
+  .linkCatalog {
+    width: min(276px, calc(100vw - 48px));
+  }
+}

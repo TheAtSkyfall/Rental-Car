@@ -40,7 +40,7 @@ export default async function CarDetails({ params }: Props) {
           <h1 className="visually-hidden">
             Details {car.brand} {car.model}, {car.year}
           </h1>
-          <div className={css.formImageWrapper}>
+          <div className={css.carOverview}>
             <Image
               className={css.mainImage}
               src={car.img}
@@ -48,9 +48,11 @@ export default async function CarDetails({ params }: Props) {
               height={520}
               alt={`${car.brand} ${car.model} ${car.year}`}
             />
+            <CarDetailsBLock car={car} />
+          </div>
+          <div className={css.rentalFormWrapper}>
             <CarRentalForm carId={carId} />
           </div>
-          <CarDetailsBLock car={car} />
         </div>
       </section>
     </main>

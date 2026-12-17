@@ -22,3 +22,24 @@
 .linkNavigationList:active {
   color: var(--gray);
 }
+
+@media (max-width: 767px) {
+  .wrapperContentHeader {
+    width: calc(100% - 32px);
+  }
+
+  .navigationList {
+    gap: 4px;
+  }
+
+  .linkNavigationList {
+    padding: 20px 10px;
+  }
+}
+
+@media (max-width: 359px) {
+  .linkNavigationList {
+    padding: 18px 6px;
+    font-size: 14px;
+  }
+}

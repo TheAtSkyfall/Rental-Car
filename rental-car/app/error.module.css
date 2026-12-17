@@ -62,3 +62,19 @@
 .backLink:focus {
   border: 1px solid var(--dark-blue);
 }
+
+@media (max-width: 767px) {
+  .mainContainer {
+    min-height: 60vh;
+    padding: 32px 16px;
+  }
+
+  .mainContainer > svg {
+    width: min(400px, calc(100vw - 48px));
+    height: auto;
+  }
+
+  .errorTitle {
+    font-size: 32px;
+  }
+}

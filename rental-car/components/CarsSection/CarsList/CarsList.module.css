@@ -47,3 +47,25 @@
   height: 100%;
   background-color: rgba(245, 245, 245, 0.89);
 }
+
+@media (max-width: 1231px) {
+  .carList {
+    justify-content: center;
+    gap: 32px 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .carListWrapper {
+    min-height: 320px;
+  }
+
+  .carList {
+    margin-bottom: 32px;
+    gap: 24px;
+  }
+
+  .backdrop {
+    min-height: 320px;
+  }
+}

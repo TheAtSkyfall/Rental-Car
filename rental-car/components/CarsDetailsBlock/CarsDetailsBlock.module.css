@@ -62,7 +62,43 @@
   content: "";
   display: block;
   border-bottom: 1px solid var(--gray-light);
-  width: 480px;
+  width: 100%;
   height: 0px;
   margin: 24px 0;
+}
+
+@media (max-width: 1231px) {
+  .detailsCarsWrapper {
+    width: min(100%, 640px);
+  }
+}
+
+@media (max-width: 767px) {
+  .detailsCarsWrapper {
+    padding: 24px 20px;
+  }
+
+  .mainDescription {
+    margin-bottom: 40px;
+  }
+
+  .carTitleWrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .carTitle {
+    font-size: 22px;
+  }
+
+  .carSubTitle {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 359px) {
+  .detailsCarsWrapper {
+    padding: 20px 16px;
+  }
 }

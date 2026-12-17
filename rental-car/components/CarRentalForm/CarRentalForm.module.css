@@ -116,3 +116,34 @@
   margin: 0 auto;
   stroke: var(--green-light);
 }
+
+@media (max-width: 767px) {
+  .contentFormWrapper {
+    padding: 24px 20px;
+  }
+
+  .contentFormWrapper,
+  .formRentalCar {
+    gap: 20px;
+  }
+
+  .titleForm {
+    font-size: 18px;
+  }
+
+  .subTitleForm {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 359px) {
+  .contentFormWrapper {
+    padding: 20px 16px;
+  }
+
+  .input,
+  .textarea {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}

@@ -1,12 +1,52 @@
-.contentWrap,
-.formImageWrapper {
+.contentWrap {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   gap: 32px;
 }
+
+.carOverview {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.rentalFormWrapper {
+  width: min(100%, 640px);
+}
+
 .mainImage {
   border-radius: 16px;
+  width: 100%;
+  height: auto;
+  max-width: 640px;
+  flex: 1 1 640px;
 }
-.formImageWrapper {
-  flex-direction: column;
+
+@media (max-width: 1231px) {
+  .carOverview {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .carOverview,
+  .rentalFormWrapper {
+    width: min(100%, 640px);
+  }
+
+  .mainImage {
+    flex: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .contentWrap {
+    gap: 24px;
+  }
+
+  .carOverview,
+  .rentalFormWrapper {
+    width: 100%;
+    gap: 20px;
+  }
 }

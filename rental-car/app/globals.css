@@ -33,7 +33,7 @@ body {
   overflow-x: hidden;
 }
 header {
-  width: 100vw;
+  width: 100%;
   background-color: var(--white);
 }
 
@@ -84,6 +84,7 @@ input {
   padding-bottom: 60px;
 }
 .container {
+  width: calc(100% - 48px);
   max-width: 1200px;
 
   margin: 0 auto;
@@ -101,6 +102,22 @@ input {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+@media (max-width: 767px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .section {
+    margin-top: 48px;
+    padding-bottom: 40px;
+  }
+
+  h1 {
+    font-size: 36px;
+    line-height: 1.15;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
