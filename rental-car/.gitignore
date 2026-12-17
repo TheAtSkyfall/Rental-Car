@@ -40,5 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.DEV_NOTES.md
-.AGENTS.md
+DEV_NOTES.md
+AGENTS.md
