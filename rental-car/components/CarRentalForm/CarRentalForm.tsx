@@ -4,37 +4,11 @@ import { useState } from "react";
 import Button from "../Button/Button";
 import css from "./CarRentalForm.module.css";
 
-import * as yup from "yup";
 import { postCarRental } from "@/lib/api/carsApi";
 import { IPostRentalBody } from "@/types/cars";
-
-const schema = yup.object({
-  name: yup
-    .string()
-    .trim()
-    .min(2, "Enter at least 2 characters for your name.")
-    .matches(/^[A-Za-zА-Яа-яІіЇїЄєҐґ' \-]+$/, {
-      message: "Use only letters, spaces, hyphens, and apostrophes.",
-      excludeEmptyString: true,
-    })
-    .required("Please enter your name."),
-  email: yup
-    .string()
-    .trim()
-    .email("Invalid email exaple email: exaple@gmail.com")
-    .matches(/\.com$/i, {
-      message: "Email must end with .com",
-      excludeEmptyString: true,
-    })
-    .required("Please enter your email."),
-
-  comment: yup
-    .string()
-    .trim()
-    .max(200, "Shorten your comment to 200 characters or fewer.")
-    .required("Comment is required"),
-});
-
+import * as yup from "yup";
+import { schemaRetalForm } from "@/lib/schema/schema";
+import iziToast from "izitoast";
 interface CarRentalFormProps {
   carId: string;
 }
@@ -50,12 +24,15 @@ export default function CarRentalForm({ carId }: CarRentalFormProps) {
     const values: IPostRentalBody = {
       name: formData.get("name") as string,
       email: formData.get("email") as string,
-      comment: formData.get("comment") as string,
     };
+
+    if (formData.get("comment")) {
+      values.comment = formData.get("comment") as string;
+    }
 
     async function Validate() {
       try {
-        await schema.validate(values, { abortEarly: false });
+        await schemaRetalForm.validate(values, { abortEarly: false });
         const { message } = await postCarRental({
           id: carId,
           body: values,
@@ -63,10 +40,19 @@ export default function CarRentalForm({ carId }: CarRentalFormProps) {
         setMessageSucces(message);
         form.reset();
         setErrors({});
+        iziToast.success({
+          title: "Succes",
+          position: "topRight",
+        });
       } catch (error) {
         if (error instanceof yup.ValidationError) {
           const nextError: Record<string, string> = {};
           const validationErrors = error.inner.length ? error.inner : [error];
+
+          iziToast.error({
+            title: "Uncorrect form",
+            position: "topRight",
+          });
 
           validationErrors.forEach(({ path, message }) => {
             if (path && !nextError[path]) {
@@ -100,7 +86,12 @@ export default function CarRentalForm({ carId }: CarRentalFormProps) {
               placeholder="Name*"
             />
             {errors.name && (
-              <svg width={24} height={24} className={css.inputErrorIcon} aria-hidden="true">
+              <svg
+                width={24}
+                height={24}
+                className={css.inputErrorIcon}
+                aria-hidden="true"
+              >
                 <use href="/icons.svg#error" />
               </svg>
             )}
@@ -115,7 +106,12 @@ export default function CarRentalForm({ carId }: CarRentalFormProps) {
               placeholder="Email*"
             />{" "}
             {errors.email && (
-              <svg width={24} height={24} className={css.inputErrorIcon} aria-hidden="true">
+              <svg
+                width={24}
+                height={24}
+                className={css.inputErrorIcon}
+                aria-hidden="true"
+              >
                 <use href="/icons.svg#error" />
               </svg>
             )}{" "}
@@ -129,7 +125,12 @@ export default function CarRentalForm({ carId }: CarRentalFormProps) {
               placeholder="Comment"
             />
             {errors.comment && (
-              <svg width={24} height={24} className={css.inputErrorIcon} aria-hidden="true">
+              <svg
+                width={24}
+                height={24}
+                className={css.inputErrorIcon}
+                aria-hidden="true"
+              >
                 <use href="/icons.svg#error" />
               </svg>
             )}
@@ -143,7 +144,12 @@ export default function CarRentalForm({ carId }: CarRentalFormProps) {
           <p className={css.messageSucces} role="status">
             {messageSucces}
           </p>
-          <svg width={20} height={20} className={css.iconSucces} aria-hidden="true">
+          <svg
+            width={20}
+            height={20}
+            className={css.iconSucces}
+            aria-hidden="true"
+          >
             <use href="/icons.svg#checked" />
           </svg>
         </>

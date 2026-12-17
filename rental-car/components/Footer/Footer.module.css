@@ -1,0 +1,95 @@
+.footer {
+  background-color: var(--white);
+}
+.sectionFooter {
+  width: 1200px;
+  display: flex;
+  justify-content: space-between;
+
+  align-items: center;
+  margin-top: 0;
+  padding: 0;
+
+  margin: 0 auto;
+
+  height: 177px;
+}
+.formFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--main);
+  line-height: 1.33;
+}
+
+.input {
+  width: 240px;
+  border-radius: 12px;
+  padding: 12px 20px;
+  background: var(--main);
+  border: none;
+  outline: none;
+  color: var(--white);
+}
+.input::placeholder {
+  color: aliceblue;
+  opacity: 0.7;
+}
+.inputWrapper {
+  display: flex;
+  gap: 12px;
+}
+
+.inputError {
+  border: 1px solid var(--error);
+  outline: none;
+}
+
+.inputErrorWrap {
+  position: relative;
+}
+
+.inputErrorIcon {
+  position: absolute;
+  right: 12px;
+  align-self: center;
+}
+
+.btnTextMe {
+  border: 1px solid var(--light-blue);
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  justify-self: center;
+
+  width: 106px;
+  height: 44px;
+
+  background-color: transparent;
+  font-weight: 600;
+  font-size: 16px;
+
+  color: var(--main);
+  transition: border var(--hover-animation-long);
+  cursor: pointer;
+}
+
+.btnTextMe:hover,
+.btnTextMe:focus {
+  border: 1px solid var(--dark-blue);
+}
+.error {
+  font-weight: 400;
+  font-size: 14px;
+
+  line-height: 1.33;
+  color: var(--error);
+}

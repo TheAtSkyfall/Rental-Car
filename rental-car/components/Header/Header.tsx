@@ -9,7 +9,7 @@ export default function Header() {
           <Image
             src="/Logo.svg"
             loading="eager"
-            alt="Лелека"
+            alt="Rental Car"
             width={104}
             height={16}
           />

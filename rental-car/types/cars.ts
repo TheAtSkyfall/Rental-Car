@@ -47,5 +47,5 @@ export interface IData {
 export interface IPostRentalBody {
   name: string;
   email: string;
-  comment: string;
+  comment?: string;
 }

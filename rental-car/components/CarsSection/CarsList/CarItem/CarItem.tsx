@@ -25,7 +25,7 @@ export default function CarItem({ car }: CarItemProps) {
           <span className={css.carItemModelName}> {car.model} </span>,{" "}
           {car.year}
         </p>
-        <p>${car.rentalPrice}</p>
+        <p>{car.rentalPrice}</p>
       </div>
       <ul className={css.carItemMoreInfoList}>
         <li className={css.carItemMoreInfoListItem}>{car.location.city}</li>
@@ -40,7 +40,7 @@ export default function CarItem({ car }: CarItemProps) {
         href={`/catalog/${car.id}`}
         rel="noopener noreferrer"
       >
-        Read More
+        Read more
       </Link>
     </li>
   );
