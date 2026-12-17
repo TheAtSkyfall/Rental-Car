@@ -21,6 +21,20 @@ Rental Car is a web application for browsing cars available for rent. Visitors c
 - Yup
 - CSS Modules
 
+## Installation and Usage
+
+From the repository root, install the dependencies and start the development server:
+
+```bash
+cd rental-car
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+To create a production build, run `npm run build`. To run the app in production mode, use `npm run start` after building. To check the code with ESLint, run `npm run lint`.
+
 ## Author
 
 [TheAtSkyfall](https://github.com/TheAtSkyfall)
