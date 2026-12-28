@@ -9,16 +9,26 @@ import css from "./CarsFilter.module.css";
 import FilterDropdown from "./FilterDropdown/FilterDropdown";
 
 interface CarsFilterProps {
-  setFormDataFiltr: (data: IData) => void;
+  handlerAdress: (data: IData) => void;
   clearForm: () => void;
+  initialData: IData;
 }
 
 export default function CarsFilter({
-  setFormDataFiltr,
+  handlerAdress,
   clearForm,
+  initialData,
 }: CarsFilterProps) {
-  const [selectedBrand, setSelectedBrand] = useState("");
-  const [selectedPrice, setSelectedPrice] = useState("");
+  const [selectedBrand, setSelectedBrand] = useState(initialData.brand);
+  const [selectedPrice, setSelectedPrice] = useState(
+    initialData.price.toString(),
+  );
+  const [selectedMin, setSelectedMin] = useState(
+    initialData.minMileage.toString(),
+  );
+  const [selectedMax, setSelectedMax] = useState(
+    initialData.maxMileage.toString(),
+  );
 
   const catalogQuery = useQuery({
     queryKey: ["cars", "filters"],
@@ -47,12 +57,14 @@ export default function CarsFilter({
       minMileage: minMileage,
       maxMileage: maxMileage,
     };
-    setFormDataFiltr(data);
+    handlerAdress(data);
   }
 
   function handleClear() {
     setSelectedBrand("");
     setSelectedPrice("");
+    setSelectedMin("");
+    setSelectedMax("");
     clearForm();
   }
 
@@ -93,21 +105,25 @@ export default function CarsFilter({
           <input
             className={css.mileageInput}
             type="number"
+            value={selectedMin === "0" ? "" : selectedMin}
             placeholder="From"
             name="minMileage"
             id="minMileage"
             min={0}
             step={1}
             max={1000000}
+            onChange={(event) => setSelectedMin(event.currentTarget.value)}
           />
           <input
             className={`${css.mileageInput} ${css.maxMileageInput}`}
             type="number"
             placeholder="To"
+            value={selectedMax === "0" ? "" : selectedMax}
             name="maxMileage"
             min={0}
             step={1}
             max={1000000}
+            onChange={(event) => setSelectedMax(event.currentTarget.value)}
           />
         </div>
       </fieldset>
