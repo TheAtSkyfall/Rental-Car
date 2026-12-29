@@ -1,12 +1,20 @@
+"use client";
+
 import { ICars } from "@/types/cars";
 import Image from "next/image";
 import css from "./CarItem.module.css";
 import Link from "next/link";
+import { useFavoritesStore } from "@/lib/store/useFavoritesStore";
 interface CarItemProps {
   car: ICars;
 }
 
 export default function CarItem({ car }: CarItemProps) {
+  const { toggleFavorite } = useFavoritesStore();
+  const isFavorite = useFavoritesStore((state) =>
+    state.favoriteCarsIds.includes(car.id),
+  );
+  const toggleFavorites = useFavoritesStore((state) => state.toggleFavorite);
   return (
     <li className={css.carListItem}>
       <div className={css.carItemImageWrap}>
@@ -18,6 +26,23 @@ export default function CarItem({ car }: CarItemProps) {
           height={268}
           loading="lazy"
         />
+        <button
+          className={`${css.carBtnFavorite} ${
+            isFavorite ? css.carBtnFavoriteActive : ""
+          }`}
+          onClick={() => {
+            toggleFavorite(car.id);
+          }}
+        >
+          <svg
+            className={css.carBtnFavoriteIcon}
+            width={16}
+            height={16}
+            aria-hidden
+          >
+            <use href="/icons.svg#heart" />
+          </svg>
+        </button>
       </div>
       <div className={css.carItemDescriptionWrap}>
         <p>

@@ -9,6 +9,7 @@
   flex-direction: column;
 }
 .carItemImageWrap {
+  position: relative;
   border-radius: 14px;
   overflow: hidden;
   margin-bottom: 16px;
@@ -16,6 +17,46 @@
 .carItemImage {
   min-width: 401px;
   max-height: 268px;
+}
+.carBtnFavorite {
+  position: absolute;
+  background-color: transparent;
+
+  width: 28px;
+  height: 28px;
+
+  border: 1px solid var(--main);
+  border-radius: 999px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  top: 12px;
+  right: 12px;
+
+  cursor: pointer;
+  transition: var(--hover-animation-long);
+}
+
+.carBtnFavoriteIcon {
+  color: var(--main);
+  fill: none;
+  stroke: var(--main);
+}
+
+.carBtnFavorite:hover,
+.carBtnFavorite:focus-visible,
+.carBtnFavoriteActive {
+  background-color: var(--favorite-button-active-bg);
+}
+
+.carBtnFavorite:hover .carBtnFavoriteIcon,
+.carBtnFavorite:focus-visible .carBtnFavoriteIcon,
+.carBtnFavoriteActive .carBtnFavoriteIcon {
+  color: var(--favorite-icon-active);
+  fill: var(--favorite-icon-active);
+  stroke: var(--favorite-icon-active);
 }
 .carItemDescriptionWrap {
   display: flex;
