@@ -8,6 +8,7 @@ import css from "./CarsList.module.css";
 import Button from "@/components/Button/Button";
 import Loader from "@/components/Loader/Loader";
 import NotFound from "@/components/NotFound/NotFound";
+import ErrorState from "@/components/ErrorState/ErrorState";
 interface CarsListProps {
   formData: IData;
   clearForm: () => void;
@@ -20,8 +21,10 @@ export default function CarsList({ formData, clearForm }: CarsListProps) {
     getNextPageParam: (lastPage) =>
       lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
   });
+
   const cars = carsQuery.data?.pages.flatMap((page) => page.cars) ?? [];
   const getNextPage = carsQuery.fetchNextPage;
+
   return (
     <div className={css.carListWrapper}>
       {cars.length > 0 && (
@@ -37,15 +40,20 @@ export default function CarsList({ formData, clearForm }: CarsListProps) {
             type="button"
             handlerBtn={getNextPage}
             disabled={!carsQuery.hasNextPage || carsQuery.isFetchingNextPage}
-          />{" "}
+          />
         </>
+      )}
+      {carsQuery.isError && (
+        <div className={css.backdrop}>
+          <ErrorState reset={carsQuery.refetch} />
+        </div>
       )}
       {carsQuery.isFetching && (
         <div className={css.backdrop}>
           <Loader />
         </div>
       )}
-      {!cars.length && !carsQuery.isFetching && (
+      {!carsQuery.isError && !cars.length && !carsQuery.isFetching && (
         <NotFound clearForm={clearForm} />
       )}
     </div>

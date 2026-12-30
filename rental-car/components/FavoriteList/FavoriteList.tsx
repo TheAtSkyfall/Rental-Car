@@ -8,7 +8,9 @@ export default function FavoriteList() {
   const { favoriteCars } = useFavoritesStore();
   return (
     <div>
-      <p className={css.countCar}>{favoriteCars.length} cars in favorite</p>
+      <p className={css.countCar} aria-live="polite">
+        {favoriteCars.length} cars in favorite
+      </p>
       {favoriteCars.length === 0 ? (
         <NotFound isFavoriteList={true} />
       ) : (

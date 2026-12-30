@@ -71,9 +71,9 @@ export default function CarsFilter({
   return (
     <form action={getFormData} className={css.formFilter}>
       <fieldset className={css.fieldset}>
-        <label className={css.labelForm} id="brand-label">
+        <span className={css.labelForm} id="brand-label">
           Car brand
-        </label>
+        </span>
         <FilterDropdown
           id="brand"
           name="brand"
@@ -84,9 +84,9 @@ export default function CarsFilter({
         />
       </fieldset>
       <fieldset className={css.fieldset}>
-        <label className={css.labelForm} id="price-label">
+        <span className={css.labelForm} id="price-label">
           Price/ 1 hour
-        </label>
+        </span>
         <FilterDropdown
           id="price"
           name="price"

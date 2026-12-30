@@ -4,7 +4,7 @@ import { Oval } from "react-loader-spinner";
 import css from "./Loader.module.css";
 export default function Loading() {
   return (
-    <div className={css.loaderContentWrapper}>
+    <div className={css.loaderContentWrapper} role="status">
       <Oval
         height={72}
         width={72}

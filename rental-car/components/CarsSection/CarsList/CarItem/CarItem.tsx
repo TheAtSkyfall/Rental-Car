@@ -11,7 +11,7 @@ interface CarItemProps {
 
 export default function CarItem({ car }: CarItemProps) {
   const { toggleFavorite, isFavorite } = useFavoritesStore();
-
+  const favorite = isFavorite(car.id);
   return (
     <li className={css.carListItem}>
       <div className={css.carItemImageWrap}>
@@ -30,6 +30,13 @@ export default function CarItem({ car }: CarItemProps) {
           onClick={() => {
             toggleFavorite(car);
           }}
+          type="button"
+          aria-pressed={favorite}
+          aria-label={
+            favorite
+              ? `Remove from favorites ${car.brand} ${car.model}`
+              : `Add to Favorite  ${car.brand} ${car.model}`
+          }
         >
           <svg
             className={css.carBtnFavoriteIcon}
@@ -42,11 +49,11 @@ export default function CarItem({ car }: CarItemProps) {
         </button>
       </div>
       <div className={css.carItemDescriptionWrap}>
-        <p>
+        <h2 className={css.carItemTitle}>
           {car.brand}
           <span className={css.carItemModelName}> {car.model} </span>,{" "}
           {car.year}
-        </p>
+        </h2>
         <p>${car.rentalPrice}</p>
       </div>
       <ul className={css.carItemMoreInfoList}>
@@ -61,6 +68,7 @@ export default function CarItem({ car }: CarItemProps) {
         target="_blank"
         href={`/catalog/${car.id}`}
         rel="noopener noreferrer"
+        aria-label={`Read more about ${car.brand} ${car.model} ${car.year} opens in a new tab`}
       >
         Read more
       </Link>

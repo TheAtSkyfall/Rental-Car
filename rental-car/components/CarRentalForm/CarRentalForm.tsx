@@ -98,12 +98,7 @@ export default function CarRentalForm({ carId }: CarRentalFormProps) {
               aria-invalid={isErrrorName}
             />
             {errors.name && (
-              <svg
-                width={24}
-                height={24}
-                className={css.inputErrorIcon}
-                aria-hidden="true"
-              >
+              <svg width={24} height={24} className={css.inputErrorIcon}>
                 <use href="/icons.svg#error" />
               </svg>
             )}
@@ -132,7 +127,7 @@ export default function CarRentalForm({ carId }: CarRentalFormProps) {
                 width={24}
                 height={24}
                 className={css.inputErrorIcon}
-                aria-hidden="true"
+                aria-hidden
               >
                 <use href="/icons.svg#error" />
               </svg>

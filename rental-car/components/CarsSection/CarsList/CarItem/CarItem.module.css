@@ -58,6 +58,9 @@
   fill: var(--favorite-icon-active);
   stroke: var(--favorite-icon-active);
 }
+.carItemTitle {
+  font: inherit;
+}
 .carItemDescriptionWrap {
   display: flex;
   justify-content: space-between;

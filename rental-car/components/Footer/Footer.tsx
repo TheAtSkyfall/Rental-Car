@@ -8,6 +8,9 @@ import iziToast from "izitoast";
 import "izitoast/dist/css/iziToast.min.css";
 export default function Footer() {
   const [error, setError] = useState<Record<string, string>>({});
+
+  const isErrorEmail = error.email !== undefined;
+
   function getDataInput(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -31,12 +34,12 @@ export default function Footer() {
 
   return (
     <footer className={css.footer}>
-      <section className={`${css.sectionFooter}`}>
-        <svg width={120} height={16}>
+      <div className={`${css.sectionFooter}`}>
+        <svg width={120} height={16} aria-hidden>
           <use href="/Logo.svg" />
         </svg>
         <form className={css.formFooter} onSubmit={getDataInput} noValidate>
-          <label htmlFor="email" className={css.label}>
+          <label htmlFor="emailFooter" className={css.label}>
             Stay updated
           </label>
           <div className={css.inputWrapper}>
@@ -45,11 +48,18 @@ export default function Footer() {
                 className={`${css.input} ${error.email ? css.inputError : ""}`}
                 type="email"
                 name="email"
-                id="email"
+                id="emailFooter"
                 placeholder="Enter your email"
+                aria-describedby={error.email ? "errorEmail" : undefined}
+                aria-invalid={isErrorEmail}
               />
               {error.email && (
-                <svg width={16} height={16} className={css.inputErrorIcon}>
+                <svg
+                  width={16}
+                  height={16}
+                  className={css.inputErrorIcon}
+                  aria-hidden
+                >
                   <use href="/icons.svg#error" />
                 </svg>
               )}
@@ -60,9 +70,13 @@ export default function Footer() {
               type="submit"
             />
           </div>
-          {error.email && <p className={css.error}>{error.email}</p>}
+          {error.email && (
+            <p className={css.error} id="errorEmail">
+              {error.email}
+            </p>
+          )}
         </form>
-      </section>
+      </div>
     </footer>
   );
 }
