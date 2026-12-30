@@ -17,6 +17,9 @@
 .mileageField {
   flex-basis: 320px;
 }
+.legend {
+  margin-bottom: 8px;
+}
 .labelForm {
   font-weight: 400;
   font-size: 12px;
@@ -125,7 +128,6 @@
   .mileageField {
     flex-basis: 100%;
   }
-
 }
 
 @media (max-width: 479px) {

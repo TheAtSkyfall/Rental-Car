@@ -98,10 +98,13 @@ export default function CarsFilter({
         />
       </fieldset>
       <fieldset className={`${css.fieldset} ${css.mileageField}`}>
-        <label className={css.labelForm} htmlFor="minMileage">
-          Сar mileage / km
-        </label>
+        <legend className={`${css.labelForm} ${css.legend}`}>
+          Car mileage / km
+        </legend>
         <div className={css.mileageInputs}>
+          <label className="visually-hidden" htmlFor="minMileage">
+            Minimum mileage
+          </label>
           <input
             className={css.mileageInput}
             type="number"
@@ -114,12 +117,17 @@ export default function CarsFilter({
             max={1000000}
             onChange={(event) => setSelectedMin(event.currentTarget.value)}
           />
+
+          <label className="visually-hidden" htmlFor="maxMileage">
+            Maximum mileage
+          </label>
           <input
             className={`${css.mileageInput} ${css.maxMileageInput}`}
             type="number"
             placeholder="To"
             value={selectedMax === "0" ? "" : selectedMax}
             name="maxMileage"
+            id="maxMileage"
             min={0}
             step={1}
             max={1000000}

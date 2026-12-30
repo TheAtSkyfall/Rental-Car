@@ -35,7 +35,8 @@ export default function FilterDropdown({
     }
 
     document.addEventListener("pointerdown", closeOnOutsideClick);
-    return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
+    return () =>
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
   }, [isOpen]);
 
   return (
@@ -46,7 +47,7 @@ export default function FilterDropdown({
         if (event.key === "Escape") setIsOpen(false);
       }}
     >
-      <input type="hidden" name={name} value={value} />
+      <input type="hidden" name={name} value={value} id={id} />
       <button
         className={css.dropdownButton}
         type="button"
@@ -55,7 +56,7 @@ export default function FilterDropdown({
         aria-controls={`${id}-options`}
         onClick={() => setIsOpen((open) => !open)}
       >
-        <span>{value ? formatValue?.(value) ?? value : placeholder}</span>
+        <span>{value ? (formatValue?.(value) ?? value) : placeholder}</span>
         <svg
           className={isOpen ? css.selectArrowOpen : css.selectArrow}
           width={16}
@@ -72,7 +73,11 @@ export default function FilterDropdown({
             {options.map((option) => (
               <li key={option}>
                 <button
-                  className={value === option ? css.dropdownOptionSelected : css.dropdownOption}
+                  className={
+                    value === option
+                      ? css.dropdownOptionSelected
+                      : css.dropdownOption
+                  }
                   type="button"
                   role="option"
                   aria-selected={value === option}
