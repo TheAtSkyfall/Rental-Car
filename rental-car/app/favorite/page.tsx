@@ -1,5 +1,13 @@
 import FavoriteList from "@/components/FavoriteList/FavoriteList";
 import css from "./page.module.css";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Car Rental Favorite",
+  description:
+    "View your saved rental cars, compare their details, and find the right car for your next trip.",
+};
+
 export default function favorite() {
   return (
     <main>

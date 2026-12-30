@@ -117,6 +117,12 @@
   stroke: var(--green-light);
 }
 
+.textCount {
+  justify-self: end;
+}
+.textCountLimit {
+  color: var(--favorite-icon-active);
+}
 @media (max-width: 767px) {
   .contentFormWrapper {
     padding: 24px 20px;
