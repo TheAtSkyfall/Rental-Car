@@ -1,0 +1,10 @@
+.carList {
+  display: flex;
+  gap: 48px 32px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.countCar {
+  margin-bottom: 16px;
+  color: var(--gray);
+}

@@ -10,11 +10,8 @@ interface CarItemProps {
 }
 
 export default function CarItem({ car }: CarItemProps) {
-  const { toggleFavorite } = useFavoritesStore();
-  const isFavorite = useFavoritesStore((state) =>
-    state.favoriteCarsIds.includes(car.id),
-  );
-  const toggleFavorites = useFavoritesStore((state) => state.toggleFavorite);
+  const { toggleFavorite, isFavorite } = useFavoritesStore();
+
   return (
     <li className={css.carListItem}>
       <div className={css.carItemImageWrap}>
@@ -28,10 +25,10 @@ export default function CarItem({ car }: CarItemProps) {
         />
         <button
           className={`${css.carBtnFavorite} ${
-            isFavorite ? css.carBtnFavoriteActive : ""
+            isFavorite(car.id) ? css.carBtnFavoriteActive : ""
           }`}
           onClick={() => {
-            toggleFavorite(car.id);
+            toggleFavorite(car);
           }}
         >
           <svg

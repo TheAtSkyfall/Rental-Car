@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Button from "../Button/Button";
 import css from "./NotFound.module.css";
+import Link from "next/link";
 interface NotFoundProps {
-  clearForm: () => void;
+  clearForm?: () => void;
+  isFavoriteList?: boolean;
 }
-export default function NotFound({ clearForm }: NotFoundProps) {
+export default function NotFound({ clearForm, isFavoriteList }: NotFoundProps) {
   return (
     <div className={css.notFoundWrapper}>
       <picture>
@@ -23,12 +25,18 @@ export default function NotFound({ clearForm }: NotFoundProps) {
           changing your search criteria or reset the filters.
         </p>
       </div>
-      <Button
-        className={css.btnResetFilter}
-        textContent="Reset Filter"
-        type="reset"
-        handlerBtn={clearForm}
-      />
+      {isFavoriteList ? (
+        <Link className={css.btnResetFilter} href={"/catalog"}>
+          Back to catalog
+        </Link>
+      ) : (
+        <Button
+          className={css.btnResetFilter}
+          textContent="Reset Filter"
+          type="reset"
+          handlerBtn={clearForm}
+        />
+      )}
     </div>
   );
 }

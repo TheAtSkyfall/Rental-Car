@@ -41,17 +41,21 @@ export default async function CarDetails({ params }: Props) {
             Details {car.brand} {car.model}, {car.year}
           </h1>
           <div className={css.carOverview}>
-            <Image
-              className={css.mainImage}
-              src={car.img}
-              width={640}
-              height={520}
-              alt={`${car.brand} ${car.model} ${car.year}`}
-            />
-            <CarDetailsBLock car={car} />
-          </div>
-          <div className={css.rentalFormWrapper}>
-            <CarRentalForm carId={carId} />
+            <div className={css.leftColumn}>
+              <Image
+                className={css.mainImage}
+                src={car.img}
+                width={640}
+                height={520}
+                alt={`${car.brand} ${car.model} ${car.year}`}
+              />
+              <div className={css.rentalFormWrapper}>
+                <CarRentalForm carId={carId} />
+              </div>
+            </div>
+            <div className={css.detailsWrapper}>
+              <CarDetailsBLock car={car} />
+            </div>
           </div>
         </div>
       </section>

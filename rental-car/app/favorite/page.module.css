@@ -1,0 +1,10 @@
+.favoriteTitle {
+  color: var(--main);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.33;
+  text-align: left;
+}
+.subTitle {
+  color: var(--gray);
+}

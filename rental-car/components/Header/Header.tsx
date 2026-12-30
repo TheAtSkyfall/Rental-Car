@@ -34,6 +34,15 @@ export default function Header() {
                 Catalog
               </Link>
             </li>
+            <li>
+              <Link
+                className={css.linkNavigationList}
+                href={"/favorite"}
+                aria-label="Favorite"
+              >
+                Favorite
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
